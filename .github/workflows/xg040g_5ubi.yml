@@ -2,8 +2,8 @@ name: Build xg040g_5ubi
 on: 
   repository_dispatch:
   workflow_dispatch:
-  schedule:
-    - cron: 0 6 * * 1
+#  schedule:
+#    - cron: 0 6 * * 1
 env:
   CONFIG_FILE: xg040g-ubi.config
   CUSTOM_SH: custom5.sh
