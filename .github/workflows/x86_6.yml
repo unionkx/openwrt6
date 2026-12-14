@@ -43,11 +43,11 @@ jobs:
     - name: Download package
       run: |
         cd openwrt
-        make download -j1
+        make download
     - name: Build firmware
       run: |
         cd openwrt
-        make -j1
+        make
     - name: Upload firmware
       uses: actions/upload-artifact@main
       with:
