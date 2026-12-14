@@ -47,7 +47,7 @@ jobs:
     - name: Build firmware
       run: |
         cd openwrt
-        make -j1
+        make -j2
     - name: Upload firmware
       uses: actions/upload-artifact@main
       with:
