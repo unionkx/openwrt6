@@ -3,7 +3,7 @@ on:
   repository_dispatch:
   workflow_dispatch:
 #  schedule:
-#    - cron: 2 18 * * 3
+#    - cron: 2 18 * * 2
 env:
   CONFIG_FILE: x86.config
   CUSTOM_SH: custom6.sh
