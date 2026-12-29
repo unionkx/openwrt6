@@ -33,6 +33,13 @@ jobs:
       run: |
         cd openwrt
         ./scripts/feeds install -a
+    - name: Add luci-app-manaray package
+      run: |
+        rm -rf openwrt/package/luci-app-manaray
+        mkdir -p openwrt/package/luci-app-manaray
+        git clone --depth=1 https://github.com/unionkx/luci-app-manaray.git /tmp/luci-app-manaray
+        rsync -a --exclude='.git' --exclude='.github' /tmp/luci-app-manaray/ openwrt/package/luci-app-manaray/
+        grep -q '^CONFIG_PACKAGE_luci-app-manaray=y$' x86v.config || printf '\nCONFIG_PACKAGE_luci-app-manaray=y\n' >> x86v.config
     - name: Config custom
       run: |
         [ -e $CONFIG_FILE ] && mv $CONFIG_FILE openwrt/.config
