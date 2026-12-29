@@ -1,0 +1,94 @@
+name: Build x86_6v with ManaRay Test
+
+on:
+  workflow_dispatch:
+  repository_dispatch:
+
+jobs:
+  build:
+    runs-on: ubuntu-26.04
+    timeout-minutes: 360
+
+    steps:
+      - name: Checkout
+        uses: actions/checkout@v4
+
+      - name: Init environment
+        env:
+          DEBIAN_FRONTEND: noninteractive
+        run: |
+          set -euo pipefail
+          sudo rm -rf /usr/local/lib/android /opt/hostedtoolcache/CodeQL /opt/microsoft || true
+          sudo apt-get update
+          sudo apt-get -y install bzip2 g++ gawk gcc git glibc-source libncurses-dev make rsync curl ca-certificates
+          sudo apt-get -y autoremove --purge
+          sudo apt-get -y autoclean
+
+      - name: Clone OpenWrt 25.12 source
+        run: |
+          set -euo pipefail
+          git clone --depth=1 -b openwrt-25.12 --single-branch https://github.com/openwrt/openwrt.git openwrt
+
+      - name: Update and install feeds
+        run: |
+          set -euo pipefail
+          cd openwrt
+          ./scripts/feeds update -a
+          ./scripts/feeds install -a
+
+      - name: Add luci-app-manaray from GitHub
+        run: |
+          set -euo pipefail
+          rm -rf openwrt/package/luci-app-manaray
+          mkdir -p openwrt/package/luci-app-manaray
+          git clone --depth=1 https://github.com/unionkx/luci-app-manaray.git /tmp/luci-app-manaray
+          rsync -a --exclude='.git' --exclude='.github' /tmp/luci-app-manaray/ openwrt/package/luci-app-manaray/
+
+      - name: Configure firmware
+        run: |
+          set -euo pipefail
+          cp x86v.config openwrt/.config
+          cd openwrt
+          printf '%s\n' \
+            'CONFIG_PACKAGE_luci-app-manaray=y' \
+            'CONFIG_PACKAGE_luci=y' \
+            'CONFIG_PACKAGE_ucode=y' \
+            'CONFIG_PACKAGE_ucode-mod-fs=y' \
+            'CONFIG_PACKAGE_ucode-mod-uci=y' \
+            'CONFIG_PACKAGE_ucode-mod-ubus=y' \
+            'CONFIG_PACKAGE_kmod-nft-tproxy=y' \
+            'CONFIG_PACKAGE_kmod-nft-socket=y' \
+            'CONFIG_PACKAGE_ip-full=y' \
+            'CONFIG_PACKAGE_curl=y' >> .config
+          make defconfig
+
+      - name: Compile ManaRay package
+        run: |
+          set -euo pipefail
+          cd openwrt
+          grep -F 'CONFIG_PACKAGE_luci-app-manaray=y' .config
+          make package/luci-app-manaray/compile V=s
+
+      - name: Download package sources
+        run: |
+          set -euo pipefail
+          cd openwrt
+          make download -j1
+
+      - name: Build firmware
+        run: |
+          set -euo pipefail
+          cd openwrt
+          make -j2
+
+      - name: Upload firmware
+        uses: actions/upload-artifact@v4
+        with:
+          name: x86_6v2-with-manaray
+          path: |
+            openwrt/bin/targets/x86/64/*combined*.img.gz
+            openwrt/bin/targets/x86/64/*efi*.img.gz
+            openwrt/bin/targets/x86/64/*rootfs*.tar.gz
+            openwrt/bin/packages/*/*/luci-app-manaray*.apk
+          if-no-files-found: warn
+          retention-days: 14
