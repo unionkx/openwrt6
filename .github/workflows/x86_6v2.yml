@@ -6,6 +6,7 @@ on:
 
 env:
   CONFIG_FILE: x86_6v2.config
+  CUSTOM_SH: custom6.sh
 
 jobs:
   build:
@@ -48,7 +49,9 @@ jobs:
     - name: Config custom
       run: |
         [ -e $CONFIG_FILE ] && mv $CONFIG_FILE openwrt/.config
+        chmod +x $CUSTOM_SH
         cd openwrt
+        $GITHUB_WORKSPACE/$CUSTOM_SH
         make defconfig
 
     - name: Download package
