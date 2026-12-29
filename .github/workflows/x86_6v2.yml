@@ -44,22 +44,15 @@ jobs:
           git clone --depth=1 https://github.com/unionkx/luci-app-manaray.git /tmp/luci-app-manaray
           rsync -a --exclude='.git' --exclude='.github' /tmp/luci-app-manaray/ openwrt/package/luci-app-manaray/
 
-      - name: Configure firmware
+      - name: Configure firmware from x86_6v2.config
         run: |
           set -euo pipefail
-          cp x86v.config openwrt/.config
+          grep -F 'CONFIG_TARGET_x86_64=y' x86_6v2.config
+          grep -F 'CONFIG_PACKAGE_luci-app-manaray=y' x86_6v2.config
+          grep -F 'CONFIG_PACKAGE_kmod-nft-tproxy=y' x86_6v2.config
+          grep -F 'CONFIG_PACKAGE_kmod-nft-socket=y' x86_6v2.config
+          cp x86_6v2.config openwrt/.config
           cd openwrt
-          printf '%s\n' \
-            'CONFIG_PACKAGE_luci-app-manaray=y' \
-            'CONFIG_PACKAGE_luci=y' \
-            'CONFIG_PACKAGE_ucode=y' \
-            'CONFIG_PACKAGE_ucode-mod-fs=y' \
-            'CONFIG_PACKAGE_ucode-mod-uci=y' \
-            'CONFIG_PACKAGE_ucode-mod-ubus=y' \
-            'CONFIG_PACKAGE_kmod-nft-tproxy=y' \
-            'CONFIG_PACKAGE_kmod-nft-socket=y' \
-            'CONFIG_PACKAGE_ip-full=y' \
-            'CONFIG_PACKAGE_curl=y' >> .config
           make defconfig
 
       - name: Compile ManaRay package
