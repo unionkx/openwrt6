@@ -42,7 +42,7 @@ jobs:
     - name: Add luci-app-manaray
       run: |
         cd openwrt
-        git clone --depth=1 https://github.com/unionkx/luci-app-manaray.git package/luci-app-manaray/
+        git clone --depth=1 https://github.com/unionkx/manaray.git package/manaray/
 
     - name: Config custom
       run: |
