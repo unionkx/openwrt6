@@ -60,12 +60,12 @@ jobs:
     - name: Download package
       run: |
         cd openwrt
-        make download -j$(nproc) || make download -j1 V=s
+        make download -j1
 
     - name: Build firmware
       run: |
         cd openwrt
-        make -j$(nproc) || make -j1 V=s
+        make -j2
 
     - name: Upload firmware
       uses: actions/upload-artifact@v4
