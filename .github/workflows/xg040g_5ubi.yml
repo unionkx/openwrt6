@@ -52,7 +52,7 @@ jobs:
       uses: actions/upload-artifact@main
       with:
         name: xg040g_5ubi
-        path: openwrt/bin
+        path: openwrt/bin/targets/airoha/an7581
     - name: Delete workflow runs
       uses: Mattraks/delete-workflow-runs@main
       with:
