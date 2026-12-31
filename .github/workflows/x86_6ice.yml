@@ -5,7 +5,7 @@ on:
   workflow_dispatch:
 
 env:
-  CONFIG_FILE: x86_6v.config
+  CONFIG_FILE: x86v.config
   CUSTOM_SH: custom6.sh
 
 jobs:
