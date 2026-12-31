@@ -6,7 +6,6 @@ on:
 #    - cron: 2 18 * * 2
 env:
   CONFIG_FILE: x86.config
-  CUSTOM_SH: custom6.sh
 jobs:
   build:
     runs-on: ubuntu-26.04
@@ -36,9 +35,7 @@ jobs:
     - name: Config custom
       run: |
         [ -e $CONFIG_FILE ] && mv $CONFIG_FILE openwrt/.config
-        chmod +x $CUSTOM_SH
         cd openwrt
-        $GITHUB_WORKSPACE/$CUSTOM_SH
         make defconfig
     - name: Download package
       run: |
