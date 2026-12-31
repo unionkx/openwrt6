@@ -1,4 +1,4 @@
-name: Build x86_6v2 with ManaRay
+name: Build x86_6v2 with ManaRay ice
 
 on:
   repository_dispatch:
