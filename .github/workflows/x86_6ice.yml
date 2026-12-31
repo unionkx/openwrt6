@@ -1,4 +1,4 @@
-name: Build x86_6v2 with ManaRay ice
+name: Build x86_6ice
 
 on:
   repository_dispatch:
@@ -66,7 +66,7 @@ jobs:
     - name: Upload firmware
       uses: actions/upload-artifact@main
       with:
-        name: x86_6v2-with-manaray
+        name: x86_6ice
         path: openwrt/bin
 
     - name: Delete workflow runs
