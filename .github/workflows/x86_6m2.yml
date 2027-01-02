@@ -5,7 +5,7 @@ on:
   schedule:
     - cron: 8 18 * * 2
 env:
-  CONFIG_FILE: x86v2.config
+  CONFIG_FILE: x86m2.config
   CUSTOM_SH: custom6.sh
 jobs:
   build:
