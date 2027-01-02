@@ -1,4 +1,4 @@
-name: Build x86_6ice
+name: Build x86_6m
 
 on:
   repository_dispatch:
@@ -66,7 +66,7 @@ jobs:
     - name: Upload firmware
       uses: actions/upload-artifact@main
       with:
-        name: x86_6ice
+        name: x86_6m
         path: openwrt/bin/targets/x86/64/openwrt-x86-64-generic-squashfs-combined-efi.img.gz
 
     - name: Delete workflow runs
